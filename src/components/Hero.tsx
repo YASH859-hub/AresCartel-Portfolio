@@ -92,12 +92,18 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <button className="group relative px-8 py-4 bg-white text-black font-semibold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95">
+          <button 
+            onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
+            className="group relative px-8 py-4 bg-white text-black font-semibold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95"
+          >
             <span className="relative z-10 flex items-center gap-2">
               Explore Products <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </span>
           </button>
-          <button className="px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-all hover:bg-white/10 hover:scale-105 active:scale-95">
+          <button 
+            onClick={() => document.getElementById('join')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-all hover:bg-white/10 hover:scale-105 active:scale-95"
+          >
             Join Mission
           </button>
         </motion.div>
