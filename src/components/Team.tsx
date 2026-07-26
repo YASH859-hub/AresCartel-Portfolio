@@ -11,24 +11,10 @@ const team = [
     links: { linkedin: "https://www.linkedin.com/in/yash-jadhav-bbb60037b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", github: "#", twitter: "#" }
   },
   {
-    name: "Raj Pandey",
-    role: "COO",
-    description: "Operations expert scaling intelligence systems globally.",
-    image: "/RAJ.jpeg",
-    links: { linkedin: "#", github: "#", twitter: "#" }
-  },
-  {
     name: "Ayush Sinha",
     role: "CTO",
     description: "Architect of the core intelligence engines at AresCartel.",
     image: "/AYUSH.jpeg",
-    links: { linkedin: "#", github: "#", twitter: "#" }
-  },
-  {
-    name: "Vinit Tiwari",
-    role: "CIO",
-    description: "Driving information strategy and neural network optimization.",
-    image: "/VINIT.jpeg",
     links: { linkedin: "#", github: "#", twitter: "#" }
   }
 ];
