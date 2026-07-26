@@ -1,71 +1,60 @@
 import { motion } from "motion/react";
 
-const visionSteps = [
-  {
-    title: "AI Infrastructure",
-    description: "Building the foundational compute and data protocols for high-scale intelligence.",
-    year: "2024"
-  },
-  {
-    title: "Agent Systems",
-    description: "Developing autonomous entities capable of complex reasoning and multi-step execution.",
-    year: "2025"
-  },
-  {
-    title: "Multimodal Intelligence",
-    description: "Unifying vision, audio, and text into a single cohesive cognitive model.",
-    year: "2026"
-  },
-  {
-    title: "Autonomous Development",
-    description: "Systems that can self-improve, refactor, and evolve without human intervention.",
-    year: "2027"
-  }
+const comparison = [
+  { title: "Disconnected Data", traditional: "Siloed systems and fragmented records create delay and ambiguity.", fincore: "Unified intelligence layers connect the enterprise in real time." },
+  { title: "Manual Decisions", traditional: "Analysts rely on static reports and reactive workflows.", fincore: "Reasoning engines support guided decisions with explainable context." },
+  { title: "Static Reports", traditional: "Insights arrive too late to be operationally useful.", fincore: "Live, event-driven intelligence powers immediate action." },
+  { title: "Legacy Infrastructure", traditional: "Rigid systems make transformation slow and expensive.", fincore: "Modern APIs, secure orchestration, and governed automation accelerate change." },
 ];
 
 export default function Vision() {
   return (
-    <section id="vision" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-16 items-start">
-          <div className="lg:w-1/3 lg:sticky lg:top-32">
-            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-blue-500 mb-6">Roadmap</h2>
-            <h3 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
-              The Path to <br />
-              <span className="text-gradient-blue">Singularity</span>
-            </h3>
-            <p className="text-white/40 leading-relaxed">
-              Our vision is not just a timeline; it's a commitment to the evolution of intelligence itself. We are building the steps that lead to a truly autonomous future.
-            </p>
+    <section id="why" className="relative overflow-hidden px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-400">Why FinCore AI</p>
+          <h3 className="mb-6 text-4xl font-semibold text-white sm:text-5xl">Built for the next era of financial infrastructure.</h3>
+          <p className="mx-auto max-w-3xl text-lg leading-8 text-white/65">
+            The future of banking is not more dashboards. It is a governed intelligence layer that can reason across systems, data, and policy.
+          </p>
+        </div>
+
+        <div className="glass overflow-hidden rounded-[32px] border border-white/8">
+          <div className="grid border-b border-white/8 md:grid-cols-[0.7fr_1fr_1fr]">
+            <div className="border-r border-white/8 bg-slate-950/40 p-6 text-sm font-semibold uppercase tracking-[0.25em] text-white/50">Capability</div>
+            <div className="border-r border-white/8 bg-slate-950/40 p-6 text-sm font-semibold uppercase tracking-[0.25em] text-white/50">Traditional Banking Systems</div>
+            <div className="bg-slate-950/40 p-6 text-sm font-semibold uppercase tracking-[0.25em] text-white/50">FinCore AI</div>
           </div>
 
-          <div className="lg:w-2/3 space-y-12">
-            {visionSteps.map((step, index) => (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                style={{ willChange: "transform, opacity" }}
-                className="group relative pl-12 pb-12 border-l border-white/10 last:pb-0"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-[-5px] top-0 w-[10px] h-[10px] rounded-full bg-white/20 group-hover:bg-blue-500 group-hover:scale-150 transition-all duration-500" />
-                
-                <div className="flex items-center gap-4 mb-4">
-                  <span className="text-xs font-mono text-white/20 group-hover:text-blue-500 transition-colors">{step.year}</span>
-                  <div className="h-[1px] w-8 bg-white/10" />
-                </div>
-                
-                <h4 className="text-2xl font-bold mb-4 group-hover:text-blue-400 transition-colors">{step.title}</h4>
-                <p className="text-lg text-white/40 leading-relaxed max-w-xl">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+          {comparison.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className={`grid md:grid-cols-[0.7fr_1fr_1fr] ${index !== comparison.length - 1 ? "border-b border-white/8" : ""}`}
+            >
+              <div className="border-r border-white/8 bg-slate-950/20 p-6 text-lg font-semibold text-white">{item.title}</div>
+              <div className="border-r border-white/8 p-6 text-sm leading-7 text-white/60">{item.traditional}</div>
+              <div className="p-6 text-sm leading-7 text-blue-200">{item.fincore}</div>
+            </motion.div>
+          ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-16 rounded-[32px] border border-white/8 bg-slate-950/35 p-8 sm:p-10"
+        >
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-400">Vision</p>
+          <h4 className="mb-4 text-3xl font-semibold text-white">The future of financial intelligence.</h4>
+          <p className="max-w-3xl text-lg leading-8 text-white/65">
+            We are building the operating layer that will allow banks and financial institutions to think faster, act with confidence, and scale AI responsibly across every critical workflow.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

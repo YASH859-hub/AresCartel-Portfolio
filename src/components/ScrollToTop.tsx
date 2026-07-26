@@ -35,7 +35,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           style={{ willChange: "transform, opacity" }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[90] p-4 glass-dark rounded-full border border-white/10 text-white hover:bg-white/10 transition-all shadow-2xl"
+          className="fixed bottom-8 right-8 z-[90] p-4 glass-dark rounded-full border border-white/10 text-white hover:bg-slate-900/70 transition-all shadow-2xl"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

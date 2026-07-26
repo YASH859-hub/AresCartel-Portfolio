@@ -1,97 +1,45 @@
 import { motion } from "motion/react";
-import { Send } from "lucide-react";
-import { useState, FormEvent } from "react";
+import { ArrowRight, Mail, Building2 } from "lucide-react";
 
 export default function JoinMission() {
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle');
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setFormState('submitting');
-    setTimeout(() => setFormState('success'), 1500);
-  };
-
   return (
-    <section id="join" className="py-24 px-6 relative">
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }}
+    <section id="contact" className="relative px-6 py-24">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        style={{ willChange: "transform, opacity" }}
-        className="max-w-4xl mx-auto glass rounded-[40px] p-8 md:p-16 border border-white/10 relative overflow-hidden"
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto max-w-5xl overflow-hidden rounded-[40px] border border-white/10 bg-slate-950/40 p-8 shadow-2xl shadow-blue-950/20 sm:p-12"
       >
-        {/* Decorative background */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] -mr-32 -mt-32" />
-        
-        <div className="relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-blue-500 mb-6">Join Us</h2>
-            <h3 className="text-4xl md:text-5xl font-bold mb-6">Accelerate the Future</h3>
-            <p className="text-white/40 max-w-xl mx-auto">
-              We are looking for exceptional engineers, researchers, and designers to join our mission.
+        <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-blue-500/10 blur-[100px]" />
+        <div className="relative z-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-400">Contact</p>
+            <h3 className="mb-6 text-4xl font-semibold text-white sm:text-5xl">See how FinCore AI can support your institution.</h3>
+            <p className="max-w-2xl text-lg leading-8 text-white/65">
+              From treasury and risk to client servicing and compliance, FinCore AI helps financial organizations move from fragmented insight to confident action.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-white/40 ml-1">Full Name</label>
-                <input 
-                  type="text" 
-                  required
-                  placeholder="John Doe"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-blue-500/50 transition-all placeholder:text-white/20"
-                />
+          <div className="rounded-[24px] border border-white/8 bg-slate-950/70 p-7 backdrop-blur-sm">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-300">
+                <Building2 className="h-5 w-5" />
               </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-white/40 ml-1">Email Address</label>
-                <input 
-                  type="email" 
-                  required
-                  placeholder="john@example.com"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-blue-500/50 transition-all placeholder:text-white/20"
-                />
+              <div>
+                <p className="text-sm font-semibold text-white">FinCore AI</p>
+                <p className="text-sm text-white/55">Enterprise AI for global finance</p>
               </div>
             </div>
-            
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-white/40 ml-1">Role of Interest</label>
-              <select className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-blue-500/50 transition-all text-white/60">
-                <option value="engineering">AI Engineering</option>
-                <option value="research">Research Scientist</option>
-                <option value="design">Product Design</option>
-                <option value="operations">Operations</option>
-                <option value="internship">Internship</option>
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-white/40 ml-1">Message</label>
-              <textarea 
-                rows={4}
-                placeholder="Tell us why you want to join the cartel..."
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-blue-500/50 transition-all placeholder:text-white/20 resize-none"
-              />
-            </div>
-
-            <button 
-              disabled={formState !== 'idle'}
-              className="w-full group relative py-4 bg-white text-black font-bold rounded-2xl overflow-hidden transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                {formState === 'idle' && (
-                  <>Submit Application <Send className="w-4 h-4" /></>
-                )}
-                {formState === 'submitting' && (
-                  <span className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin" />
-                )}
-                {formState === 'success' && (
-                  <>Application Sent Successfully</>
-                )}
-              </span>
-            </button>
-          </form>
+            <a href="mailto:hello@fincore.ai" className="mb-4 flex items-center gap-3 text-white/80 transition-colors hover:text-white">
+              <Mail className="h-4 w-4" />
+              hello@fincore.ai
+            </a>
+            <a href="#top" className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-3 font-semibold text-white transition-all hover:bg-blue-400">
+              Book a Demo
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </section>

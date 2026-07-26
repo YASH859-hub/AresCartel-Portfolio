@@ -1,79 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-background: #050505;
-  --color-foreground: #ffffff;
-  --color-accent-blue: #3b82f6;
-  --color-accent-violet: #8b5cf6;
+  --color-background: #081225;
+  --color-foreground: #f5f7fb;
+  --color-accent-blue: #0A84FF;
+  --color-accent-slate: #9fb0c9;
 }
 
 :root {
-  --bg: #050505;
-  --ink: #ffffff;
+  --bg: #081225;
+  --ink: #f5f7fb;
+  --panel: rgba(8, 18, 37, 0.72);
 }
 
 body {
-  background-color: var(--bg);
+  background:
+    radial-gradient(circle at top left, rgba(10, 132, 255, 0.12), transparent 28%),
+    linear-gradient(135deg, #07111f 0%, #081225 100%);
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
-/* Custom noise texture */
+::selection {
+  background: rgba(10, 132, 255, 0.35);
+  color: white;
+}
+
 .noise-bg {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   pointer-events: none;
   opacity: 0.03;
   z-index: 50;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Glassmorphism */
 .glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 18, 34, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-dark {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Gradient text */
-.text-gradient {
-  background: linear-gradient(to right, #ffffff, #a1a1aa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: rgba(5, 10, 20, 0.85);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .text-gradient-blue {
-  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  background: linear-gradient(90deg, #7dc4ff 0%, #0A84FF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #081225;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222;
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333;
+  background: rgba(255, 255, 255, 0.24);
 }

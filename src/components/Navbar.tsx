@@ -13,12 +13,8 @@ export default function Navbar() {
     } else {
       setHidden(false);
     }
-    
-    if (latest > 50) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
+
+    setScrolled(latest > 50);
   });
 
   return (
@@ -30,30 +26,26 @@ export default function Navbar() {
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       style={{ willChange: "transform" }}
-      className={`fixed top-0 inset-x-0 z-[100] transition-all duration-300 ${
-        scrolled ? "py-4" : "py-8"
-      }`}
+      className={`fixed inset-x-0 top-0 z-[100] transition-all duration-300 ${scrolled ? "py-4" : "py-8"}`}
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className={`flex items-center justify-between px-6 py-3 rounded-full transition-all duration-300 ${
-          scrolled ? "glass-dark border border-white/10 shadow-2xl" : "bg-transparent border border-transparent"
-        }`}>
-          <a href="/" className="text-xl font-bold tracking-tighter">
-            AresCartel
+      <div className="mx-auto max-w-7xl px-6">
+        <div className={`flex items-center justify-between rounded-full px-6 py-3 transition-all duration-300 ${scrolled ? "glass-dark border border-white/10 shadow-2xl" : "border border-transparent bg-transparent"}`}>
+          <a href="#top" className="text-xl font-semibold tracking-tight text-white">
+            FinCore AI
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#about" className="text-sm font-medium text-white/60 hover:text-white transition-colors">About</a>
-            <a href="#products" className="text-sm font-medium text-white/60 hover:text-white transition-colors">Products</a>
-            <a href="#team" className="text-sm font-medium text-white/60 hover:text-white transition-colors">Team</a>
-            <a href="#vision" className="text-sm font-medium text-white/60 hover:text-white transition-colors">Vision</a>
+          <div className="hidden items-center gap-8 md:flex">
+            <a href="#about" className="text-sm font-medium text-white/65 transition-colors hover:text-white">Platform</a>
+            <a href="#products" className="text-sm font-medium text-white/65 transition-colors hover:text-white">Solutions</a>
+            <a href="#why" className="text-sm font-medium text-white/65 transition-colors hover:text-white">Why FinCore</a>
+            <a href="#contact" className="text-sm font-medium text-white/65 transition-colors hover:text-white">Contact</a>
           </div>
 
-          <a 
-            href="#join"
-            className="px-5 py-2 bg-white text-black text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-all"
+          <a
+            href="#contact"
+            className="rounded-full bg-blue-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-400 active:scale-95"
           >
-            Join Mission
+            Book a Demo
           </a>
         </div>
       </div>

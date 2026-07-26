@@ -20,17 +20,16 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate initial load
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 1200);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground selection:bg-blue-500/30">
       <div className="noise-bg" />
-      
+
       <AnimatePresence>
         {loading ? (
           <motion.div
@@ -38,21 +37,21 @@ export default function App() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[200] bg-background flex items-center justify-center"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-background"
           >
             <div className="relative">
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl font-bold tracking-tighter mb-4"
+                className="mb-4 text-4xl font-bold tracking-tighter"
               >
-                AresCartel
+                FinCore AI
               </motion.div>
-              <motion.div 
+              <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="h-[1px] bg-gradient-to-r from-transparent via-blue-500 to-transparent"
               />
             </div>
