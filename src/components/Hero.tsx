@@ -1,147 +1,178 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ShieldCheck, Network, BrainCircuit } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import CinematicVideo from "./CinematicVideo";
 
-const pillars = ["AI Infrastructure", "Knowledge Graph", "Enterprise AI"];
+const PRINCIPLES = [
+  { index: "01", label: "Real-time Infrastructure" },
+  { index: "02", label: "Unified Financial Intelligence" },
+  { index: "03", label: "Institution-controlled Deployment" },
+];
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 120]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const prefersReducedMotion = useReducedMotion();
+  const skip = Boolean(prefersReducedMotion);
 
   return (
-    <section id="top" className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24">
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-20">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-        <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="transparent" />
-              <stop offset="50%" stopColor="#0A84FF" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="transparent" />
-            </linearGradient>
-          </defs>
-          <motion.path
-            d="M -100 220 Q 420 120 950 320 T 1900 220"
-            stroke="url(#line-grad)"
-            strokeWidth="1"
-            fill="none"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            style={{ willChange: "pathLength, opacity" }}
-            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.path
-            d="M -80 520 Q 520 610 1040 420 T 2000 520"
-            stroke="url(#line-grad)"
-            strokeWidth="1"
-            fill="none"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            style={{ willChange: "pathLength, opacity" }}
-            transition={{ duration: 16, repeat: Infinity, ease: "linear", delay: 2 }}
-          />
-        </svg>
-      </div>
+    <section
+      id="top"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#050505] pt-[94px]"
+    >
+      {/* Layered Cinematic Black-and-Red Video + Scrim */}
+      <CinematicVideo variant="hero" includeFilterDefinition />
 
-      <div className="absolute left-1/2 top-1/4 h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]" />
-      <div className="absolute bottom-1/4 right-1/4 h-[420px] w-[420px] rounded-full bg-sky-400/10 blur-[100px]" />
-
-      <motion.div
-        style={{ y: y1, opacity, willChange: "transform, opacity" }}
-        className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]"
-      >
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3 py-1 backdrop-blur-md"
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/70">The AI Infrastructure Layer for Global Finance</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 text-5xl font-semibold leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl"
-          >
-            The AI infrastructure layer for <span className="text-gradient-blue">global finance</span>.
-          </motion.h1>
-
+      {/* Main Left-Aligned Editorial Composition (Left 55-60% Typography, Right 40-45% Video) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 items-center py-14 lg:py-16">
+        <div className="hero-content w-full lg:max-w-[900px]">
+          {/* Eyebrow with crimson horizontal bar */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={skip ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-10 max-w-2xl text-lg leading-8 text-white/65"
+            transition={{
+              duration: 0.65,
+              delay: skip ? 0 : 0.24,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="eyebrow mb-8"
           >
-            Helping financial institutions unify data, reason intelligently, and power AI-native decision making at enterprise scale.
+            01 / ENTERPRISE FINANCIAL INTELLIGENCE
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          {/* Line-by-Line Masked Headline Reveal */}
+          <h1 className="hero-title mb-8">
+            <span className="headline-line">
+              <motion.span
+                className="headline-line-inner"
+                initial={skip ? false : { y: "120%", opacity: 0.01 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: skip ? 0 : 0.34,
+                  ease: [0.22, 0.85, 0.24, 1],
+                }}
+              >
+                The AI infrastructure
+              </motion.span>
+            </span>
+
+            <span className="headline-line">
+              <motion.span
+                className="headline-line-inner"
+                initial={skip ? false : { y: "120%", opacity: 0.01 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: skip ? 0 : 0.44,
+                  ease: [0.22, 0.85, 0.24, 1],
+                }}
+              >
+                layer for{" "}
+                <span className="text-[#A3A3A3]">global finance.</span>
+              </motion.span>
+            </span>
+          </h1>
+
+          {/* Supporting Description */}
+          <motion.p
+            initial={skip ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-4 sm:flex-row"
+            transition={{
+              duration: 0.7,
+              delay: skip ? 0 : 0.74,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mb-10 max-w-[540px] font-display text-[16px] font-normal leading-[1.65] text-[#A3A3A3] sm:text-[18px]"
+          >
+            Unifying financial data, intelligence and decision systems within the infrastructure of financial institutions.
+          </motion.p>
+
+          {/* Monochromatic Industrial Action Buttons */}
+          <motion.div
+            initial={
+              skip
+                ? false
+                : { opacity: 0, clipPath: "inset(0 100% 0 0)" }
+            }
+            animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+            transition={{
+              duration: 0.7,
+              delay: skip ? 0 : 0.9,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4"
           >
             <a
-              href="#products"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-400"
+              href="#platform"
+              className="btn-primary text-[15px] tracking-[-0.01em] sm:text-[16px] whitespace-nowrap"
             >
-              Explore Platform
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span>Explore Platform</span>
+              <ArrowUpRight className="btn-arrow h-4 w-4" aria-hidden="true" />
             </a>
+
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-950/70 px-6 py-3.5 font-semibold text-white backdrop-blur-md transition-all hover:bg-slate-900/80"
+              className="btn-secondary text-[15px] tracking-[-0.01em] sm:text-[16px] whitespace-nowrap"
             >
-              Book a Demo
+              <span>Book a Demo</span>
+              <ArrowUpRight
+                className="btn-arrow h-4 w-4 text-[#A3A3A3]"
+                aria-hidden="true"
+              />
             </a>
           </motion.div>
         </div>
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative"
-        >
-          <div className="glass rounded-[32px] p-6 sm:p-8">
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-400">Enterprise Intelligence</p>
-                <p className="mt-2 text-2xl font-semibold text-white">Financial systems, unified.</p>
-              </div>
-              <div className="rounded-full border border-blue-400/30 bg-blue-400/10 px-3 py-1 text-xs font-medium text-blue-300">Secure by design</div>
+      {/* Bottom Technical Principles Strip */}
+      <div className="relative z-10 w-full border-t border-white/[0.12] bg-[#050505]/70 backdrop-blur-[2px]">
+        <div className="editorial-container grid grid-cols-1 sm:grid-cols-3">
+          {PRINCIPLES.map((item, idx) => (
+            <div
+              key={item.index}
+              className="relative flex flex-col justify-between py-5 sm:py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 border-b border-white/[0.08] last:border-b-0 sm:border-b-0"
+            >
+              {idx > 0 && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={skip ? false : { scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: skip ? 0 : 0.98 + idx * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="hidden sm:block absolute left-0 top-3 bottom-3 w-[1px] origin-top bg-white/[0.12]"
+                />
+              )}
+
+              <motion.span
+                initial={skip ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{
+                  duration: 0.5,
+                  delay: skip ? 0 : 1.04 + idx * 0.05,
+                  ease: [0.25, 1, 0.5, 1],
+                }}
+                className="font-mono-tech mb-2 text-[11px] tracking-[0.16em] text-[#737373]"
+              >
+                {item.index}
+              </motion.span>
+
+              <motion.span
+                initial={skip ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.55,
+                  delay: skip ? 0 : 1.1 + idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="font-display text-[15px] font-medium tracking-[-0.015em] text-[#F5F5F5] md:text-[16px]"
+              >
+                {item.label}
+              </motion.span>
             </div>
-
-            <div className="space-y-4">
-              {pillars.map((item, index) => (
-                <div key={item} className="flex items-center rounded-2xl border border-white/8 bg-slate-950/40 px-4 py-4">
-                  <div className="mr-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-300">
-                    {index === 0 ? <Network className="h-5 w-5" /> : index === 1 ? <BrainCircuit className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{item}</div>
-                    <div className="text-sm text-white/55">Trusted reasoning across regulated financial workflows.</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
-      >
-        <div className="h-12 w-[1px] bg-gradient-to-b from-white/20 to-transparent" />
-        <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">Scroll</span>
-      </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
